@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flipbook Informatika SMA Kelas 2</title>
+
+<style>
+/* ===== GLOBAL CSS ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+h1, h2 {
+  margin: 10px;
+  color: #4697b8;
+}
+
+h3 {
+  margin: 10px;
+  color: #000000;
+}
+.flipbook-container {
+  width: 90%;
+  max-width: 650px;
+  height: 80vh;
+  perspective: 2000px;
+  margin: 30px auto;
+  position: relative;
+}
+.page {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: absolute;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25);
+  transform-origin: left;
+  transform: rotateY(180deg);
+  transition: transform 1.3s ease-in-out;
+  backface-visibility: hidden;
+  overflow-y: auto;
+}
+.page.active {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+.page.cover {
+  background: linear-gradient(to bottom, #2c3e50, #4a6fa5);
+  color: white;
+  font-weight: bold;
+}
+.controls {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  width: 100%;
+  max-width: 650px;
+  padding: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+button {
+  background: #2980b9;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover {
+  background: #3498db;
+}
+table.daftar-isi {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+table.daftar-isi th,
+table.daftar-isi td {
+  border: 1px solid #2980b9;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+table.daftar-isi th {
+  background: #2980b9;
+  color: white;
+}
+table.daftar-isi tr:nth-child(even) {
+  background: #f2f8ff;
+}
+/* ===== TABEL TRANSMISI DATA (VERSI RAPI & MODERN) ===== */
+table.perbandingan {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 14px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden; /* supaya border radius ikut */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+table.perbandingan thead {
+  background: linear-gradient(to right, #2980b9, #4a6fa5);
+  color: white;
+}
+
+table.perbandingan th {
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+table.perbandingan td {
+  padding: 10px;
+  border-bottom: 1px solid #e0e6ed;
+  text-align: left;
+}
+
+table.perbandingan tbody tr:nth-child(even) {
+  background-color: #f4f9ff;
+}
+
+table.perbandingan tbody tr:hover {
+  background-color: #dbeeff;
+  transition: background-color 0.3s ease;
+}
+
+/* Hilangkan garis bawah baris terakhir */
+table.perbandingan tbody tr:last-child td {
+  border-bottom: none;
+}
+/* ===== TABEL REPRESENTASI DATA ===== */
+table.konversi-data {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 14px;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+table.konversi-data thead {
+  background: linear-gradient(to right, #2c3e50, #4a6fa5);
+  color: white;
+}
+
+table.konversi-data th {
+  padding: 12px;
+  text-align: center;
+}
+
+table.konversi-data td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #e0e6ed;
+}
+
+table.konversi-data tbody tr:nth-child(even) {
+  background-color: #f4f9ff;
+}
+
+table.konversi-data tbody tr:hover {
+  background-color: #dbeeff;
+  transition: 0.3s;
+}
+
+table.konversi-data tbody tr:last-child td {
+  border-bottom: none;
+}
+  .table-container {
+    display: flex;
+    justify-content: center;   /* Tengah horizontal */
+    align-items: center;       /* Tengah vertikal */
+    height: 100vh;             /* Tinggi penuh layar */
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 70%;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+
+  th, td {
+    border: 1px solid black;
+    padding: 12px;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+   .table-container {
+    display: flex;
+    justify-content: center;   /* Tengah horizontal */
+    align-items: center;       /* Tengah vertikal */
+    height: 100vh;             /* Tinggi layar penuh */
+    background-color: #f0f4f8; /* Warna latar halaman */
+  }
+
+  table {
+    border-collapse: separate; /* agar border-radius berfungsi */
+    border-spacing: 0;
+    width: 80%;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 12px;       /* sudut melingkar */
+    overflow: hidden;           /* memotong sudut yang keluar */
+  }
+
+  table.daftar-isi tbody tr:hover {  
+  background-color: #dbeeff;  
+  cursor: pointer;  
+  transform: scale(1.01);  
+  transition: 0.2s;  
+}
+
+  th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  th {
+    background-color: #4CAF50; /* warna header hijau */
+    color: white;
+    font-weight: bold;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #f9f9f9; /* warna baris genap */
+  }
+
+  tr:last-child td {
+    border-bottom: none; /* hilangkan border bawah baris terakhir */
+  }
+
+/* ===== Gaya Quiz ===== */
+.question-box {
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-family: Arial, sans-serif;
+}
+
+th {
+  background-color: #3498db;
+  color: white;
+  text-align: left;
+  padding: 10px;
+  font-size: 16px;
+}
+
+td {
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+tr:hover {
+  background-color: #f5f5f5;
+}
+
+label {
+  cursor: pointer;
+}
+#flipbook {
+  width: 600px;
+  height: 400px;
+  margin: 30px auto;
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 15px;
+  position: relative;
+  background-color: #2ad1dd; /* Biru muda di belakang soal */
+  overflow-y: auto;
+}
+
+#quiz-container {
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+  color: #000000; /* Warna tulisan soal hitam */
+}
+
+table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  width: 60%;
+  font-size: 14px;
+  color: #000000; /* Pastikan teks di tabel juga hitam */
+}
+
+th, td {
+  padding: 5px 8px;
+  border: 1px solid #ccc;
+  text-align: left;
+  color: #000000; /* Hitam agar jelas di atas background biru */
+}
+
+th {
+  background-color: #ffffff; /* Sedikit lebih terang dari biru flipbook */
+}
+
+button {
+  margin-top: 15px;
+  padding: 5px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.correct {
+  background-color: #c8e6c9;
+}
+
+.wrong {
+  background-color: #ffcdd2;
+}
+
+#note-box {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  width: 300px;
+  height: 270px;
+  max-width: 90%;
+  background: #ffffff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  z-index: 1;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+#note-box h4 {
+  margin: 0 0 5px 0;
+}
+
+#note-box textarea {
+  width: 100%;
+  height: 120px;
+  margin-bottom: 5px;
+  resize: none;
+}
+
+#note-box button {
+  margin-bottom: 5px;
+  cursor: pointer;
+}
+
+#note-box ul {
+  padding-left: 15px;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.page {
+  overflow-y: auto;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVIGASI ATAS -->
+<div class="controls">
+  <button onclick="prevPage()">⬅ Sebelumnya</button>
+  <span id="pageIndicator">1 / </span>
+  <button onclick="nextPage()">Berikutnya ➡</button>
+</div>
+
+<h1>📘 Flipbook Informatika SMA Kelas 2</h1>
+  
+<iframe 
+  style="border-radius:12px; position:fixed; bottom:20px; left:20px;"
+  src="https://open.spotify.com/embed/playlist/5DbHCAHGBRqQfp6tUa9BZu?theme=0" 
+  width="300"
+  height="300"
+  frameBorder="0"
+  allowtransparency="true" 
+  allow="encrypted-media">
+</iframe>
+
+<div id="note-box">
+  <h4>Catatan</h4>
+  <textarea id="noteInput" placeholder="Tulis catatan..."></textarea>
+  <button onclick="simpanNote()">Simpan</button>
+  <ul id="daftarNote"></ul>
+</div>
+
+<div class="flipbook-container">
+
+  <!-- COVER -->
+  <div class="page cover active">
+    <section id="cover">
+    <h1>📘 Flipbook Informatika XI</h1>
+    <p><strong> sub Bab 4. Jaringan Komputer dan Internet</strong></p>
+    </section>
+    <img src="https://play-lh.googleusercontent.com/G9_MNIpYSSkv1jHailH-tFTi01l5shq-3U333ZceqjrprwcK__ozpzu_Ac4kC2HXydk" width="400">
+
+    <p>SMA NEGERI 4 SAMARINDA</p>
+   </div>
+
+  <!-- DAFTAR ISI -->
+  <div class="page">
+    <h2>🗂 Daftar Isi</h2>
+    <table class="daftar-isi">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Judul Bab</th>
+          <th>Deskripsi Singkat</th>
+          <th>Halaman</th>
+        </tr>
+      </thead>
+      <tbody>
+
+<tr onclick="goToPage(3)" style="cursor:pointer;">
+<td>1</td>
+<td>Pengantar Jaringan & Internet</td>
+<td>Dasar jaringan & internet</td>
+<td>3</td>
+</tr>
+
+<tr onclick="goToPage(4)" style="cursor:pointer;">
+<td>2</td>
+<td>Topologi Jaringan</td>
+<td>Bentuk hubungan perangkat</td>
+<td>4</td>
+</tr>
+
+<tr onclick="goToPage(5)" style="cursor:pointer;">
+<td>3</td>
+<td>Model OSI & TCP/IP</td>
+<td>Standar komunikasi data</td>
+<td>5</td>
+</tr>
+
+<tr onclick="goToPage(6)" style="cursor:pointer;">
+<td>4</td>
+<td>Transmisi Data</td>
+<td>Cara data dikirim</td>
+<td>6</td>
+</tr>
+
+<tr onclick="goToPage(7)" style="cursor:pointer;">
+<td>5</td>
+<td>Representasi Data & Informasi</td>
+<td>Sistem bilangan & makna data</td>
+<td>7</td>
+</tr>
+
+<tr onclick="goToPage(8)" style="cursor:pointer;">
+<td>6</td>
+<td>Sistem Komputer & Arsitektur</td>
+<td>Komponen komputer</td>
+<td>8</td>
+</tr>
+
+<tr onclick="goToPage(9)" style="cursor:pointer;">
+<td>7</td>
+<td>Logika Pemrograman</td>
+<td>Struktur kontrol</td>
+<td>9</td>
+</tr>
+
+<tr onclick="goToPage(10)" style="cursor:pointer;">
+<td>8</td>
+<td>Struktur Data Lanjutan</td>
+<td>Tipe data kompleks</td>
+<td>10</td>
+</tr>
+
+<tr onclick="goToPage(11)" style="cursor:pointer;">
+<td>9</td>
+<td>Etika & Keamanan Digital</td>
+<td>Keamanan data</td>
+<td>11</td>
+</tr>
+
+<tr onclick="goToPage(12)" style="cursor:pointer;">
+<td>10</td>
+<td>Quiz</td>
+<td>Uji kompetensi</td>
+<td>12</td>
+</tr>
+
+</tbody>
+    </table>
+  </div>
+
+  <!-- MATERI 1 -->
+  <div class="page">
+   
+    <h2>📌 Pengantar Jaringan & Internet</h2>
+    <p>Jaringan komputer adalah sekumpulan komputer dan perangkat lain yang saling terhubung untuk berbagi data, informasi, dan sumber daya seperti file, printer, dan koneksi internet.</p>
+    <p><strong>Manfaat jaringan komputer:</strong></p>
+    <ul style="text-align:left; margin-left:30px;">
+      <li>Memudahkan komunikasi antar pengguna</li>
+      <li>Mempercepat pertukaran data dan informasi</li>
+      <li>Menghemat biaya penggunaan perangkat</li>
+      <li>Mendukung kolaborasi dalam belajar dan kerja</li>
+    </ul>
+    <p><strong>Pengertian Internet</strong></p>
+    <p>Internet adalah jaringan komputer global yang menghubungkan berbagai jaringan di seluruh dunia. Dengan internet, pengguna dapat mengakses informasi, berkomunikasi, dan berbagi data tanpa batas jarak dan waktu.</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p>Contoh layanan internet yang sering digunakan:</p>
+      <li>🌐 Website</li>
+      <li>📧 Email</li>
+      <li>💬 Media sosial</li>
+      <li>📹 Video conference</li>
+      <li>☁️ Cloud storage</li>
+    </ul>
+    <p><strong>Perbedaan Jaringan dan Internet</strong></p>
+    <ul style="text-align:left; margin-left:30px;">
+      <li><strong>Jaringan komputer</strong> – bisa bersifat kecil (misalnya di sekolah atau kantor).</li>
+      <li><strong>Internet</strong> – adalah jaringan terbesar di dunia yang menghubungkan jutaan jaringan komputer.</li>
+    </ul>
+    <p><strong>✨ Kesimpulan</strong></p>
+    <p>Jaringan komputer membantu perangkat saling terhubung untuk berbagi informasi dan sumber daya. Internet merupakan jaringan global yang memungkinkan kita mengakses informasi dan berkomunikasi secara luas di seluruh dunia.</p>
+  </div>
+
+  <!-- MATERI 2 -->
+  <div class="page">
+    
+    <h2>🌐 Topologi Jaringan</h2>
+    <p>Topologi jaringan adalah bentuk atau struktur hubungan antar perangkat dalam sebuah jaringan.</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <li><strong>Bus</strong> – semua perangkat terhubung pada satu kabel utama</li>
+      <li><strong>Star</strong> – semua perangkat terhubung ke satu pusat seperti hub/switch</li>
+      <li><strong>Ring</strong> – perangkat tersambung membentuk lingkaran</li>
+      <li><strong>Mesh</strong> – setiap perangkat terhubung ke banyak lainnya</li>
+      <li><strong>Hybrid</strong> – gabungan beberapa topologi</li>
+    </ul>
+    <p><strong>🔹 Jenis-Jenis Topologi Jaringan</strong></p>
+    <p><strong>1️⃣ Topologi Bus</strong></p>
+    <img src="https://itbox.id/wp-content/uploads/2023/07/Cara-Kerja-Topologi-Bus-1024x726-1.jpeg" width="500">
+    <p>Semua perangkat terhubung pada satu kabel utama (backbone).</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>Ciri-ciri:</strong></p>
+      <li>Menggunakan satu kabel pusat</li>
+      <li>Instalasi sederhana</li>
+      <li>Biaya relatif murah</li>
+    </ul>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>Kelebihan:</strong></p>
+      <li>Hemat kabel,</li>
+      <li>Mudah dipasang untuk jaringan kecil</li>
+    </ul>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>Kekurangan:</strong></p>
+      <li>Jika kabel utama rusak, seluruh jaringan terganggu.</li>
+      <li>Sulit mendeteksi titik kerusakan</il>
+    </ul>
+    <p><strong>2️⃣ Topologi Star</strong></p>
+    <img src="https://2.bp.blogspot.com/-vpM53Q5VwgA/U2LrHSaDM6I/AAAAAAAAAbE/qqfZhHgloGo/s1600/star2.jpg" width="500">
+    <p>Semua perangkat terhubung ke satu pusat seperti hub atau switch.</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>Ciri-ciri:</strong></p>
+      <li>Ada perangkat pusat (hub/switch)</li>
+      <li>Setiap perangkat memiliki kabel sendiri ke pusat</li>
+      <p><strong>Kelebihan:</strong></p>
+      <li>Mudah dikontrol dan dikelola</li>
+      <li>Jika satu kabel rusak, perangkat lain tidak terganggu</li>
+      <p><strong>Kekurangan:</strong></p>
+      <li>Jika perangkat pusat rusak, seluruh jaringan terganggu</li>
+      <li>Membutuhkan lebih banyak kabel</li>
+    </ul>
+    <p><strong>3️⃣ Topologi Ring</strong></p>
+    <img src="https://dash.nusanetwork.com/uploads/Gambar_topologi_Ring_ff925f2a9b.jpg" width="500">
+    <p>Perangkat tersambung membentuk lingkaran.</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>Ciri-ciri:</strong></p>
+      <li>Data mengalir melalui setiap perangkat</li>
+      <li>Terhubung membentuk cincin</li>
+      <p><strong>Kelebihan:</strong></p>
+      <li>Aliran data teratur</li>
+      <li>Minim tabrakan data</li>
+      <p><strong>Kekurangan:</strong></p>
+      <li>Jika satu perangkat rusak, jaringan bisa terganggu</li>
+      <li>Perbaikan lebih sulit</li>
+    </ul>
+    <p><strong>4️⃣ Topologi Mesh</strong></p>
+    <img src="https://4.bp.blogspot.com/-4Z3dsMDsBZ0/UItftmJeovI/AAAAAAAAAmY/CHk-rXOAfn8/s1600/Topologi+Mesh-by+DF.png" width="500">
+    <p>Setiap perangkat terhubung ke banyak perangkat lainnya.</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>Ciri-ciri:</strong></p>
+      <li>Memiliki banyak jalur koneksi</li>
+      <li>Digunakan pada jaringan besar</li>
+      <p><strong>Kelebihan:</strong></p>
+      <li>Sangat stabil dan andal</li>
+      <li>Jika satu jalur rusak, masih ada jalur lain</li>
+      <p><strong>Kekurangan:</strong></p>
+      <li>Biaya tinggi</li>
+      <li>Instalasi rumit</li>
+    </ul>
+    <p><strong>5️⃣ Topologi Hybrid</strong></p>
+    <img src="https://amt-it.com/wp-content/uploads/2022/10/Topologi-Hybrid.jpg" width="500">
+    <p>Gabungan beberapa topologi dalam satu jaringan.</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>Ciri-ciri:</strong></p>
+      <li>Kombinasi dua atau lebih topologi</li>
+      <li>Fleksibel sesuai kebutuhan</li>
+      <p><strong>Kelebihan:</strong></p>
+      <li>Dapat disesuaikan dengan kebutuhan</li>
+      <li>Lebih fleksibel dan efisien</li>
+      <p><strong>Kekurangan:</strong></p>
+      <li>Perancangan dan pengelolaan lebih kompleks</li>
+      <li>Biaya bisa lebih tinggi</li>
+    </ul>
+    <p><strong>✨ Kesimpulan</strong></p>
+    <p>Topologi jaringan menentukan bagaimana perangkat dalam jaringan saling terhubung. Pemilihan topologi yang tepat bergantung pada kebutuhan, jumlah perangkat, biaya, dan tingkat keandalan yang diinginkan.</p>
+    
+  </div>
+
+  <!-- MATERI 3 -->
+  <div class="page">
+    <h2>🔌 Model OSI & TCP/IP</h2>
+    <p>Model jaringan komputer menjelaskan bagaimana proses komunikasi data terjadi.</p>
+    <p><strong>Model OSI</strong> terdiri dari tujuh lapisan untuk standarisasi komunikasi antar perangkat.</p>
+    <p><strong>Model TCP/IP</strong> adalah model yang umum digunakan di internet.</p>
+    <h2>📚 1. Model OSI (Open Systems Interconnection)</h2>
+    <img src="https://networkencyclopedia.com/wp-content/uploads/2023/07/7th-layer-of-osi-model.webp" width="600">
+    <p>Model OSI dikembangkan oleh International Organization for Standardization (ISO) sebagai standar konseptual komunikasi jaringan.</p>
+    <p>Model ini memiliki<strong>7 lapisan (layer):</strong></p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>1️⃣ Physical Layer (Lapisan Fisik)</strong></p>
+      <li>Mengirimkan bit (0 dan 1) melalui media fisik</li>
+      <li>Contoh: kabel UTP, fiber optik, sinyal listrik</li>
+      <p><strong>2️⃣ Data Link Layer</strong></p>
+      <li>Mengatur pengiriman data dalam bentuk frame</li>
+      <li>Mengelola MAC address</li>
+      <li>Contoh perangkat: switch</li>
+      <p><strong>3️⃣ Network Layer</strong></p>
+      <li>Mengatur pengalamatan logis dan routing</li>
+      <li>Menggunakan IP address</li>
+      <li>Contoh perangkat: router</li>
+      <p><strong>4️⃣ Transport Layer</strong></p>
+      <li>Mengatur pengiriman data end-to-end</li>
+      <li>Melakukan segmentasi dan kontrol error</li>
+      <li>Contoh protokol: TCP dan UDP</li>
+      <p><strong>5️⃣ Session Layer</strong></p>
+      <li>Mengatur sesi komunikasi antar aplikasi</li>
+      <p><strong>6️⃣ Presentation Layer</strong></p>
+      <li>Mengatur format data, enkripsi, dan kompresi</li>
+      <p><strong>7️⃣ Application Layer</strong></p>
+      <li>Lapisan yang berinteraksi langsung dengan pengguna</li>
+      <li>Contoh: HTTP, FTP, SMTP</li>
+    </ul>
+    <p><strong>🎯 Fungsi Model OSI</strong></p>
+    <ul style="text-align:left; margin-left:30px;">
+      <li>Standarisasi komunikasi jaringan</li>
+      <li>Memudahkan troubleshooting</li>
+      <li>Membantu pengembangan teknologi jaringan</li>
+    </ul>
+    <h2>🌐 2. Model TCP/IP</h2>
+    <img src="https://www.cloudns.net/blog/wp-content/uploads/2022/12/ClouDNS-TCPIP-5-7.png" width="600">
+    <p>Model TCP/IP dikembangkan oleh DARPA dan menjadi dasar komunikasi internet modern.</p>
+    <p>Model ini memiliki <strong>4 lapisan:</strong></p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>1️⃣ Network Access Layer</strong></p>
+      <li>Gabungan Physical dan Data Link pada OSI</li>
+      <li>Mengatur akses ke media jaringan</li>
+      <p><strong>2️⃣ Internet Layer</strong></p>
+      <li>Mengatur pengalamatan dan routing</li>
+      <li>Protokol utama: IP</li>
+      <p><strong>3️⃣ Transport Layer</strong></p>
+      <li>Mengatur komunikasi end-to-end</li>
+      <li>Protokol: TCP dan UDP</li>
+      <p><strong>4️⃣ Application Layer</strong></p>
+      <li>Gabungan Session, Presentation, dan Application pada OSI</li>
+      <li>Contoh: HTTP, FTP, SMTP, DNS</li>
+    </ul>
+    <p><strong>🧠 Perbedaan Utama</strong></p>
+    <img src="https://www.interviewbit.com/blog/wp-content/uploads/2022/02/TCPIP.png" width="500">
+    <ul style="text-align:left; margin-left:30px;">
+      <li>OSI lebih detail dan sistematis.</li>
+      <li>TCP/IP lebih sederhana dan praktis.</li>
+      <li>TCP/IP adalah model yang benar-benar digunakan dalam jaringan internet saat ini.</li>
+    </ul>
+    <p><strong>📌 Kesimpulan</strong></p>
+    <p>Model OSI membantu memahami bagaimana komunikasi jaringan bekerja secara teoritis melalui 7 lapisan.
+
+Model TCP/IP adalah model praktis yang digunakan dalam implementasi jaringan internet sehari-hari.
+
+Keduanya penting untuk dipahami dalam pembelajaran jaringan komputer karena saling melengkapi secara konsep dan praktik.</p>
+  </div>
+
+  <!-- MATERI 4 -->
+  <div class="page">
+    <h2>📡 Transmisi Data</h2>
+    <ul style="text-align:left; margin-left:30px;">
+      <li><strong>Packet Switching</strong> – membagi data menjadi paket kecil</li>
+      <li><strong>Deteksi & Perbaikan Kesalahan</strong> – memastikan data tidak rusak</li>
+      <li><strong>Transmisi Digital & Analog</strong> – perbedaan sinyal digital dan analog</li>
+    </ul>
+    <p><strong>📡 Transmisi Data</strong></p>
+    <p>Transmisi data adalah proses pengiriman data dari pengirim (sender) ke penerima (receiver) melalui suatu media komunikasi, seperti kabel, serat optik, atau gelombang radio. Proses ini menjadi dasar dari komunikasi modern seperti internet, telepon, dan jaringan komputer.</p>
+    <p><strong>1️⃣ Packet Switching</strong></p>
+    <p><strong>Packet Switching</strong> adalah metode transmisi data dengan cara membagi data menjadi bagian-bagian kecil yang disebut <strong>paket (packet)</strong>sebelum dikirimkan melalui jaringan.</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>🔹 Cara Kerja:</strong></p>
+      <p>1. Data besar dipecah menjadi paket-paket kecil.</p>
+      <p>2. Setiap paket memiliki:</p>
+      <li>Alamat tujuan</li>
+      <li>Nomor urut</li>
+      <li>Informasi kontrol</li>
+      <p>3. Paket dikirim melalui jalur yang mungkin berbeda-beda.</p>
+      <p>4. Di sisi penerima, paket disusun kembali sesuai urutannya.</p>
+      <p><strong>🔹 Kelebihan:</strong></p>
+      <li>Lebih efisien dalam penggunaan jaringan</li>
+      <li>Jika satu jalur sibuk, paket bisa lewat jalur lain</li>
+      <li>Mendukung komunikasi internet modern</li>
+      <p><strong>🔹 Contoh Penggunaan:</strong></p>
+      <p>Sistem internet menggunakan konsep packet switching melalui protokol seperti TCP/IP.</p>
+    </ul>
+    <p><strong>2️⃣ Deteksi & Perbaikan Kesalahan</strong></p>
+    <p>Dalam proses transmisi, data bisa mengalami gangguan (noise) yang menyebabkan kesalahan. Oleh karena itu, digunakan teknik <strong> deteksi dan perbaikan kesalahan</strong></p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>🔹 Penyebab Kesalahan:</strong></p>
+      <li>Gangguan sinyal (noise)</li>
+      <li>Interferensi</li>
+      <li>Kerusakan media transmisi</li>
+      <p><strong>🔹 Teknik Deteksi Kesalahan:</strong></p>
+      <li><strong> Parity Bit </strong>→ Menambahkan bit tambahan untuk mengecek jumlah bit 1.</li>
+      <li><strong> Checksum </strong>→ Menjumlahkan data untuk verifikasi.</li>
+      <li><strong> CRC (Cyclic Redundancy Check) </strong>→ Metode lebih kompleks dan akurat.</li>
+      <p><strong>🔹 Teknik Perbaikan Kesalahan:</strong></p>
+      <li><strong> ARQ (Automatic Repeat reQuest) </strong>→ Data dikirim ulang jika terjadi kesalahan.</li>
+      <li><strong> FEC (Forward Error Correction) </strong>→ Data koreksi dikirim bersamaan sehingga penerima bisa memperbaiki tanpa kirim ulang.</li>
+    </ul>
+    <p><strong>🎯 Tujuan:</strong></p>
+    <p>Memastikan data yang diterima sama persis dengan data yang dikirim.</p>
+    <p><strong>3️⃣ Transmisi Digital & Analog</strong></p>
+    <p>Transmisi data dapat dilakukan dalam bentuk <strong> digital </strong> maupun <strong> analog. </strong></p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>🔹 Transmisi Digital</strong></p>
+      <li>Menggunakan sinyal diskrit (0 dan 1).</li>
+      <li>Lebih tahan terhadap gangguan.</li>
+      <li>Digunakan pada komputer dan jaringan internet.</li>
+      <p><strong>Ciri-ciri:</strong></p>
+      <li>Bentuk gelombang kotak</li>
+      <li>Akurasi tinggi</li>
+      <li>Mudah diproses komputer</li>
+      <p><strong>🔹 Transmisi Analog</strong></p>
+      <li>Menggunakan sinyal kontinu (gelombang).</li>
+      <li>Dipengaruhi noise lebih besar.</li>
+      <li>Digunakan pada radio dan telepon lama.</li>
+      <p><strong>Ciri-ciri:</strong></p>
+      <li>Bentuk gelombang sinus</li>
+      <li>Rentan gangguan</li>
+      <li>Kualitas menurun seiring jarak</li>
+
+    </ul>
+    <h3>📊 Perbedaan Transmisi Digital dan Analog</h3>
+    <img src="http://2.bp.blogspot.com/-PQgW0lUxw78/Vfl_W43Pb9I/AAAAAAAAAI8/5HYjtIGmYMM/s1600/perbedaaan-analog-digital_2.jpg" width="500">
+
+<table class="perbandingan">
+  <thead>
+    <tr>
+      <th>Aspek</th>
+      <th>Digital</th>
+      <th>Analog</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Bentuk Sinyal</td>
+      <td>0 dan 1</td>
+      <td>Gelombang kontinu</td>
+    </tr>
+    <tr>
+      <td>Ketahanan Noise</td>
+      <td>Tinggi</td>
+      <td>Rendah</td>
+    </tr>
+    <tr>
+      <td>Kualitas Jarak Jauh</td>
+      <td>Stabil</td>
+      <td>Menurun</td>
+    </tr>
+    <tr>
+      <td>Contoh</td>
+      <td>Internet, komputer</td>
+      <td>Radio AM/FM</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>🔎 Kesimpulan</strong></p>
+<ul style="text-align:left; margin-left:30px;">
+  <p>Transmisi data adalah komponen penting dalam komunikasi modern.</p>
+  <li><strong> Packet Switching </strong> membuat pengiriman data lebih efisien.</li>
+  <li><strong> Deteksi & Perbaikan Kesalahan </strong> menjaga keakuratan data.</li>
+  <li><strong>Transmisi Digital dan Analog </strong> memiliki karakteristik dan penggunaan yang berbeda.</li>
+</ul>
+  </div>
+
+  <!-- MATERI 5 -->
+  <div class="page">
+    <h2>🔢 Representasi Data & Informasi</h2>
+    <p>Data adalah fakta mentah yang belum diolah dan belum memiliki makna yang jelas. Data dapat berupa angka, teks, simbol, gambar, atau suara. Setelah data diproses atau diolah, data tersebut menjadi informasi yang memiliki arti dan dapat digunakan untuk membantu pengambilan keputusan. Dengan demikian, data merupakan bahan mentah, sedangkan informasi adalah hasil pengolahan data yang bermakna.</p>
+    <p>Dalam sistem komputer, semua jenis data diubah menjadi bentuk angka agar dapat diproses oleh komputer. Komputer tidak dapat memahami huruf, gambar, atau suara secara langsung, sehingga semuanya direpresentasikan dalam bentuk numerik menggunakan sistem bilangan tertentu.</p>
+    <p>Terdapat tiga sistem bilangan yang sering digunakan dalam dunia informatika. Sistem bilangan biner adalah sistem berbasis 2 yang hanya menggunakan angka 0 dan 1, dan menjadi dasar kerja komputer karena sesuai dengan kondisi listrik mati (0) dan hidup (1). Sistem bilangan desimal adalah sistem berbasis 10 yang menggunakan angka 0 sampai 9 dan paling sering digunakan dalam kehidupan sehari-hari. Sedangkan sistem bilangan heksadesimal adalah sistem berbasis 16 yang menggunakan angka 0–9 dan huruf A–F untuk mewakili nilai 10–15, serta sering digunakan dalam pemrograman karena lebih ringkas dibandingkan biner.</p>
+
+
+    <p>Sebagai contoh representasi bilangan:</p>
+    <p><strong>Desimal 10 = Biner 1010 = Heksadesimal A</strong></p>
+    <h3>📊 Tabel Konversi Desimal, Biner, dan Heksadesimal</h3>
+
+<table class="konversi-data">
+  <thead>
+    <tr>
+      <th>Desimal</th>
+      <th>Biner</th>
+      <th>Heksadesimal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>0</td><td>0000</td><td>0</td></tr>
+    <tr><td>1</td><td>0001</td><td>1</td></tr>
+    <tr><td>2</td><td>0010</td><td>2</td></tr>
+    <tr><td>3</td><td>0011</td><td>3</td></tr>
+    <tr><td>4</td><td>0100</td><td>4</td></tr>
+    <tr><td>5</td><td>0101</td><td>5</td></tr>
+    <tr><td>6</td><td>0110</td><td>6</td></tr>
+    <tr><td>7</td><td>0111</td><td>7</td></tr>
+    <tr><td>8</td><td>1000</td><td>8</td></tr>
+    <tr><td>9</td><td>1001</td><td>9</td></tr>
+    <tr><td>10</td><td>1010</td><td>A</td></tr>
+    <tr><td>11</td><td>1011</td><td>B</td></tr>
+    <tr><td>12</td><td>1100</td><td>C</td></tr>
+    <tr><td>13</td><td>1101</td><td>D</td></tr>
+    <tr><td>14</td><td>1110</td><td>E</td></tr>
+    <tr><td>15</td><td>1111</td><td>F</td></tr>
+  </tbody>
+</table>
+<p><strong>✅ Cara Menghitung Konversi Desimal ke Biner (Langkah demi Langkah)</strong></p>
+<p>Metode yang digunakan adalah pembagian dengan 2 secara berulang.</p>
+<ul style="text-align:left; margin-left:30px;">
+  <p><strong>Contoh: Konversi Desimal 10 ke Biner</strong></p>
+  <li>10 ÷ 2 = 5 sisa 0</li>
+  <li>5 ÷ 2 = 2 sisa 1</li>
+  <li>2 ÷ 2 = 1 sisa 0</li>
+  <li>1 ÷ 2 = 0 sisa 1</li>
+  <p>Kemudian tuliskan sisa hasil bagi dari bawah ke atas:</p>
+  <p>👉 1010</p>
+  <p>Jadi:
+10 (Desimal) = 1010 (Biner)</p>
+<p><strong>Contoh Lagi: Konversi Desimal 13 ke Biner</strong></p>
+<li>13 ÷ 2 = 6 sisa 1</li>
+<li>6 ÷ 2 = 3 sisa 0</li>
+<li>3 ÷ 2 = 1 sisa 1</li>
+<li>1 ÷ 2 = 0 sisa 1</li>
+<p>Baca dari bawah ke atas:</p>
+<p>👉 1101</p>
+<p>Jadi:
+13 (Desimal) = 1101 (Biner)</p>
+</ul>
+<p><strong>📌 Kesimpulan</strong></p>
+<p>Data adalah fakta mentah, sedangkan informasi adalah data yang telah diolah sehingga memiliki makna. Dalam komputer, data direpresentasikan dalam sistem bilangan biner karena sesuai dengan cara kerja perangkat keras. Selain biner, terdapat sistem desimal yang digunakan manusia dan heksadesimal yang sering digunakan dalam pemrograman. Memahami representasi data sangat penting karena menjadi dasar dalam mempelajari sistem komputer, jaringan, dan pemrograman.</p>
+  </div>
+
+  <!-- MATERI 6 -->
+  <div class="page">
+    <h2>💻 Sistem Komputer & Arsitektur Dasar</h2>
+    <p>Komponen utama komputer:</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <li><strong>Hardware</strong> – CPU, RAM, Storage, I/O Device</li>
+      <li><strong>Software</strong> – sistem operasi & aplikasi</li>
+      <li><strong>Brainware</strong> – pengguna komputer</li>
+    </ul>
+    <p><strong>Arsitektur von Neumann</strong> menyimpan program dan data dalam memori yang sama.</p>
+    <h2>💻 Sistem Komputer & Arsitektur Dasar</h2>
+    <p>Sistem komputer adalah kesatuan komponen yang saling bekerja sama untuk menerima input, memproses data, menyimpan informasi, dan menghasilkan output. Agar komputer dapat berfungsi dengan baik, diperlukan tiga komponen utama, yaitu hardware, software, dan brainware. Ketiga komponen ini tidak dapat berdiri sendiri karena saling bergantung satu sama lain.</p>
+    <h1>🖥️ 1. Hardware (Perangkat Keras)</h1>
+    <p>Hardware adalah semua bagian fisik komputer yang dapat dilihat dan disentuh. Perangkat keras berfungsi untuk menjalankan instruksi dan mengolah data sesuai perintah pengguna.</p>
+    <p>Beberapa komponen utama hardware antara lain:</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <li><strong>CPU (Central Processing Unit)</strong></li>
+      <img src="https://cdn.mos.cms.futurecdn.net/23052f5829479b8c9f7185d0d5d74aa2.jpg" width="500">
+      <p>CPU sering disebut sebagai “otak komputer” karena bertugas memproses semua instruksi dan mengendalikan kerja seluruh sistem komputer. Di dalam CPU terdapat Unit Kontrol (Control Unit) dan ALU (Arithmetic Logic Unit) yang menangani operasi perhitungan dan logika.</p>
+      <li><strong>RAM (Random Access Memory)</strong></li>
+      <img src="https://images.wisegeek.com/ram-against-white-background.jpg" width="500">
+      <p>RAM adalah memori sementara yang digunakan untuk menyimpan data dan program yang sedang dijalankan. Data pada RAM akan hilang ketika komputer dimatikan.</p>
+      <li><strong>Storage (Penyimpanan)</strong></li>
+      <img src="https://classnotes.ng/wp-content/uploads/2020/04/computer-storage-devices-computer-science-classnotesng.jpg" width="500">
+      <p>Storage adalah media penyimpanan permanen untuk menyimpan data dan sistem operasi, seperti hard disk (HDD) atau solid-state drive (SSD).</p>
+      <li><strong>Input/Output Device (Perangkat Masukan dan Keluaran)</strong></li>
+      <img src="http://2.bp.blogspot.com/-pOeWQgpbj04/Urkge4WVNBI/AAAAAAAAAv8/jZwO8ZZLEwY/s1600/TE563_023.jpg" width="500">
+      <p>Perangkat input digunakan untuk memasukkan data, seperti keyboard dan mouse. Perangkat output digunakan untuk menampilkan hasil pengolahan data, seperti monitor dan printer.</p>
+    </ul>
+    <h1>💾 2. Software (Perangkat Lunak)</h1>
+    <p>Software adalah program atau sekumpulan instruksi yang mengatur kerja komputer. Tanpa software, hardware tidak dapat berfungsi dengan baik.</p>
+    <p>Software dibagi menjadi dua jenis utama:</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <li><strong>Sistem Operasi</strong></li>
+      <img src="https://3.bp.blogspot.com/-81iOcdzJ6vw/Wi5kgtmK_xI/AAAAAAAAAA8/F1kFaHUN8rU_U_93nAx52qDUIqPOOPJpwCLcBGAs/s1600/gambar-5-berbagai-macam-sistem-operasi.png" width="500">
+      <p>Sistem operasi mengatur seluruh sumber daya komputer dan menjadi penghubung antara pengguna dengan perangkat keras. Contohnya Windows, Linux, dan macOS.</p>
+      <li><strong>Aplikasi</strong></li>
+      <img src="https://diengcyber.com/wp-content/uploads/2022/04/software1.jpg" width="500">
+      <p>Aplikasi adalah program yang digunakan untuk membantu pengguna menyelesaikan tugas tertentu, seperti pengolah kata, browser internet, atau aplikasi desain grafis.</p>
+    </ul>
+    <h1>👨‍💻 3. Brainware (Pengguna)</h1>
+    <p>Brainware adalah manusia yang menggunakan dan mengoperasikan komputer. Brainware dapat berupa pengguna biasa, operator, teknisi, maupun programmer. Tanpa brainware, komputer tidak dapat dimanfaatkan secara maksimal.</p>
+    <h1>🧠 Arsitektur Dasar Komputer: Von Neumann</h1>
+    <img src="https://image.slidesharecdn.com/modelkomputerneumann-240923072824-09d10dc4/75/Model-Komputer-Neumann-pdf-3-2048.jpg" width="500">
+    <p>Salah satu konsep dasar dalam sistem komputer adalah Arsitektur von Neumann. Arsitektur ini diperkenalkan oleh ilmuwan bernama John von Neumann dan menjadi dasar desain komputer modern.</p>
+    <p>Ciri utama arsitektur von Neumann adalah:</p>
+    <p>Program dan data disimpan dalam memori yang sama.</p>
+    <p>Artinya, instruksi program dan data yang diproses oleh komputer berada dalam satu ruang memori. CPU kemudian mengambil instruksi dan data tersebut secara bergantian untuk diproses.</p>
+    <p><strong>🔄 Cara Kerja Sederhana Arsitektur von Neumann:</strong></p>
+    <img src="https://lasernet.co.id/wp-content/uploads/2019/11/Arsitektur-Komputer.jpg" width="500">
+    <p>1. Program dan data dimasukkan ke dalam memori.</p>
+    <p>2. CPU mengambil instruksi dari memori (fetch).</p>
+    <p>3. CPU menerjemahkan instruksi (decode).</p>
+    <p>4. CPU menjalankan instruksi (execute).</p>
+    <p>5. Hasil diproses dan disimpan kembali ke memori atau ditampilkan sebagai output.</p>
+    <p>Siklus ini dikenal sebagai siklus fetch-decode-execute.</p>
+    <p><strong>📌 Kesimpulan</strong></p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p>Sistem komputer terdiri dari tiga komponen utama:</p>
+      <li><strong>Hardware</strong>sebagai perangkat fisik</li>
+      <li><strong>Software</strong>sebagai pengatur dan pemberi instruksi,</li>
+      <li><strong>Brainware</strong>sebagai pengguna.</li>
+    </ul>
+    <p>Arsitektur von Neumann menjadi dasar cara kerja komputer modern dengan konsep penyimpanan program dan data dalam memori yang sama. Memahami sistem komputer dan arsitektur dasarnya sangat penting karena menjadi fondasi dalam mempelajari informatika, pemrograman, dan teknologi digital.</p>
+  </div>
+
+  <!-- MATERI 7 -->
+  <div class="page">
+    <h2>🧠 Logika Pemrograman & Struktur Kontrol</h2>
+    <p>Urutan perintah disebut <strong>Sequence</strong>,</p>
+    <p>Percabangan (<strong>Selection</strong>) menggunakan if/or</p>
+    <p>Perulangan (<strong>Looping</strong>) menggunakan for/while</p>
+    <p><strong>📌 Pengertian Logika Pemrograman</strong></p>
+    <p>Logika pemrograman adalah cara berpikir sistematis untuk menyelesaikan masalah menggunakan langkah-langkah yang terstruktur sehingga dapat diterjemahkan ke dalam bahasa pemrograman.</p>
+    <p>Dalam pemrograman, alur dasar eksekusi program mengikuti konsep dari Structured Programming, yaitu program berjalan secara terstruktur melalui tiga bentuk kontrol utama:</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>1. Sequence (Urutan)</strong></p>
+      <p><strong>2. Selection (Percabangan)</strong></p>
+      <p><strong>3. Looping (Perulangan)</strong></p>
+    </ul>
+    <h1>1️⃣ Sequence (Urutan)</h1>
+    <ul style="text-align:left; margin-left:30px;">
+      <p><strong>📌 Pengertian</strong></p>
+      <p>Sequence adalah urutan perintah yang dijalankan satu per satu dari atas ke bawah tanpa loncatan atau pengulangan.</p>
+      <p><strong>📌 Ciri-ciri</strong></p>
+      <li>Dieksekusi berurutan</li>
+      <li>Tidak ada percabangan</li>
+      <li>Tidak ada perulangan</li>
+      <p><Strong>📌 Contoh Pseudocode</Strong></p>
+      <img src="https://image.slidesharecdn.com/02pseudocode-141022013737-conversion-gate01/75/Algoritma-dan-Struktur-Data-Pseudocode-5-2048.jpg" width="500">
+<p><strong>📌 Contoh (Python)</strong></p>
+<img src="https://skoolofcode.us/wp-content/uploads/2024/05/es3.png" width="500">
+    </ul>
+    <p>👉 Program dijalankan dari baris pertama sampai terakhir secara berurutan.</p>
+    <h1>2️⃣ Selection (Percabangan)</h1>
+    <p><strong>📌 Pengertian</strong></p>
+    <p>Selection adalah struktur kontrol yang digunakan untuk mengambil keputusan berdasarkan kondisi tertentu.</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <p>Biasanya menggunakan:</p>
+      <li>if</li>
+      <li>if-else</li>
+      <li>if-elif-else</li>
+      <li>Operator logika seperti or</li>
+    </ul>
+    <p><strong>📌 Contoh 1 (If Sederhana)</strong></p>
+  <ul style="text-align:left; margin-left:30px;">
+   <img src="https://lh3.googleusercontent.com/NmbWYxB3viydV9Ji2joE4usEE0Giwg-cptO9g5wvt0nIR03anEkrdKQz28u8RZSwgrW5kh4hzlm1PnHuIMgM3ZemzcwY83gDepCKgiVYekMivRBr58Whc1DkWsC2maIGCdFksXt8" width="500">
+  </ul>
+    <p><strong>📌 Contoh 2 (If dengan OR)</strong></p>
+  <ul style="text-align:left; margin-left:30px;">
+  <img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeBS8IMwf9vNuKVfXmBzhO3p0T5K2oSnLF8vYJXgQJNkwyHA7Iucvfko2Nf-tx0kF4Xd032f-Or4UH2NlaN8bMhHTY5pI4QxlrzAg4khQ3KKfTZGfYs8_oYYiyyCSp77N3i66bNWj7tK9r_lzkHk8G994tDNRV3mOn8gYtTYqz4ki7Diz_Sb24?key=uUKQ86xBfHFBi-Hpq7ZX6g" width="500">
+</ul>
+    <h1>🎯 Perbandingan Struktur Kontrol</h1>
+    
+  <table>
+    <tr>
+      <th>Struktur</th>
+      <th>Fungsi</th>
+      <th>Kapan Digunakan</th>
+    </tr>
+    <tr>
+      <td>Sequence</td>
+      <td>Menjalankan perintah berurutan</td>
+      <td>Saat tidak ada kondisi/perulangan</td>
+    </tr>
+    <tr>
+      <td>Selection</td>
+      <td>Mengambil keputusan</td>
+      <td>Saat ada kondisi</td>
+    </tr>
+    <tr>
+      <td>Looping</td>
+      <td>Mengulang perintah</td>
+      <td>Saat butuh perulangan</td>
+    </tr>
+  </table>
+  <h1>🧩 Contoh Gabungan (Sequence + Selection + Looping)</h1>
+  <ul style="text-align:left; margin-left:30px;">
+ <img src="https://codingstudio.id/wp-content/uploads/2025/05/Kode-Python.png" width="500">
+  </ul>
+        <ul style="text-align:left; margin-left:30px;">
+          <p><strong>Penjelasan:</strong></p>
+          <li>if → pengecekan kondisi</li>
+          <li>Input & print → sequence</li>
+        </ul>
+        <h1>📚 Kesimpulan</h1>
+        <img src="https://miro.medium.com/max/2560/1*hcabPx3mZGIgWOiMYkyjXA.jpeg" width="500">
+        <ul style="text-align:left; margin-left:30px;">
+          <p>1. Sequence → Urutan perintah</p>
+          <p>2. Selection → Percabangan dengan if/or</p>
+          <p>3. Looping → Perulangan dengan for/while</p>
+          <p>Ketiga struktur ini adalah dasar dari semua bahasa pemrograman dan menjadi fondasi dalam membangun aplikasi, website, maupun sistem yang kompleks.</p>
+        </ul>
+  </div>
+
+  <!-- MATERI 8 -->
+  <div class="page">
+    <h2>📂 Struktur Data Lanjutan</h2>
+    <p>Struktur data lanjutan digunakan untuk menyimpan dan mengelola kumpulan data dengan cara yang lebih efisien daripada variabel tunggal. Struktur ini sangat penting dalam pemrograman karena memudahkan manipulasi data.</p>
+    <ul style="text-align:left; margin-left:30px;">
+      <li><strong>List / Array</strong> – menyimpan kumpulan nilai</li>
+      <li><strong>Tuple</strong> – mirip list tetapi immutable</li>
+      <li><strong>Dictionary</strong> – pasangan key-value</li>
+      <li><strong>Set</strong> – kumpulan elemen unik</li>
+    </ul>
+
+
+<h1>1️⃣ List / Array</h1>
+<p>Pengertian:
+List atau array adalah struktur data yang menyimpan kumpulan nilai dalam satu variabel. Nilai bisa berupa angka, string, atau tipe lain. List bersifat ordered (terurut) dan mutable (bisa diubah).</p>
+<ul style="text-align:left; margin-left:30px;">
+  <p><strong>Contoh Python:</strong></p>
+</ul>
+<img src="https://dqlab.id/files/dqlab/file/data-web-1/data-user-1/postgroup/0f0327126cebe99dff31890ba2cd7777/99f3cf78e808236826fc98708c2a5243.png" width="500">
+<h1>2️⃣Tuple</h1>
+<p>Tuple adalah koleksi data yang bersifat immutable (tidak bisa diubah setelah dibuat), berbeda dengan list yang bisa diubah.</p>
+<img src="https://logicmojo.com/assets/dist/new_pages/images/tuples.jpg" width="500">
+
+<h1>3️⃣ Dictionary</h1>
+<p>Pengertian:
+Dictionary adalah struktur data berbasis key-value, di mana setiap key unik digunakan untuk mengakses nilai. Sangat cocok untuk data yang memiliki label / identitas.</p>
+<ul style="text-align:left; margin-left:30px;">
+
+</ul>
+<img src="http://www.trytoprogram.com/images/python_dictionary.jpg" width="500">
+<h1>4️⃣ Set</h1>
+<p>Pengertian:
+Set adalah kumpulan elemen unik. Tidak ada duplikasi dan tidak berurutan. Cocok untuk operasi matematika seperti union, intersection, atau difference.</p>
+<ul style="text-align:left; margin-left:30px;">
+  <p><strong>Contoh Python:</strong></p>
+
+</ul>
+<img src="https://media.licdn.com/dms/image/v2/D5622AQFAFVT3SlPhCw/feedshare-shrink_1280/B56ZWZTlNsGoAo-/0/1742033802548?e=2147483647&v=beta&t=0hZ5Eku7O5bOwALyr15_JIdNVoW4TV7zzO5gDudqLeo" width="500">
+<h1>📊 Tabel Perbandingan Struktur Data</h1>
+
+  <table>
+    <tr>
+      <th>Struktur</th>
+      <th>Mutable?</th>
+      <th>Urutan</th>
+      <th>Elemen Unik?</th>
+      <th>Akses</th>
+    </tr>
+    <tr>
+      <td>List</td>
+      <td>✅ Bisa</td>
+      <td>✅ Ya</td>
+      <td>❌ Bisa duplikat</td>
+      <td>Index</td>
+    </tr>
+    <tr>
+      <td>Tuple</td>
+      <td>❌ Tidak</td>
+      <td>✅ Ya</td>
+      <td>❌ Bisa duplikat</td>
+      <td>Index</td>
+    </tr>
+    <tr>
+      <td>Dictionary</td>
+      <td>✅ Bisa</td>
+      <td>❌ Tidak</td>
+      <td>Key unik</td>
+      <td>Key</td>
+    </tr>
+    <tr>
+      <td>Set</td>
+      <td>✅ Bisa</td>
+      <td>❌ Tidak</td>
+      <td>✅ Ya</td>
+      <td>Tidak berurutan</td>
+    </tr>
+  </table>
+  
+  <ul style="text-align:left; margin-left:30px;">
+    <p><strong>🔹 Ringkasan</strong></p>
+    <li>List / Array → Kumpulan nilai terurut & bisa diubah</li>
+    <li>Tuple → Kumpulan nilai terurut tapi tidak bisa diubah</li>
+    <li>Dictionary → Pasangan key-value, key unik</li>
+    <li>Set → Kumpulan elemen unik, tidak terurut</li>
+  </ul>
+  <img src="https://assets-global.website-files.com/61af164800e38cf1b6c60b55/64cccae0d42c30d1e1542cf8_perbedaan-list-tuple-set-dan-dictionary-1-64cccabbaa43a.webp" width="500">
+  </div>
+  
+
+  <!-- MATERI 9 -->
+  <div class="page">
+    <h2>🔐 Etika & Keamanan Digital</h2>
+    <ul style="text-align:left; margin-left:30px;">
+      <li>Keamanan data</li>
+      <li>Enkripsi data</li>
+      <li>Backup data</li>
+      <li>Etika siber</li>
+    </ul>
+    <h1>🔐 Etika & Keamanan Digital</h1>
+
+<p>Dalam era digital, menjaga keamanan informasi sekaligus bersikap etis di dunia maya menjadi hal yang sangat penting. Materi ini mencakup empat aspek utama: keamanan data, enkripsi data, backup data, dan etika siber.</p>
+
+<p><strong>data (Data Security) </strong></p>
+  <p>merupakan upaya untuk melindungi informasi dari akses, perubahan, atau penghapusan yang tidak sah. Tujuan utamanya adalah menjaga kerahasiaan data (confidentiality), menjamin integritas data (integrity), dan memastikan data tersedia saat dibutuhkan (availability). Beberapa contoh tindakan yang dapat dilakukan antara lain menggunakan password yang kuat, membatasi akses hanya untuk pihak yang berwenang, serta memanfaatkan perangkat lunak keamanan seperti antivirus dan firewall.</p>
+
+<p><strong>data (Data Encryption) </strong></p>
+  <p>adalah proses mengubah data menjadi bentuk yang tidak dapat dibaca oleh pihak yang tidak berwenang menggunakan algoritma tertentu. Tujuan dari enkripsi adalah melindungi data saat dikirim melalui internet dan mencegah pencurian informasi. Contohnya termasuk penggunaan protokol HTTPS pada website yang memanfaatkan SSL/TLS, atau pesan di aplikasi chat yang terenkripsi end-to-end.</p>
+
+<p><strong> data (Cadangan Data) </strong></p>
+  <p>adalah tindakan menyalin data penting ke media lain untuk mencegah kehilangan akibat kerusakan perangkat, serangan virus, atau kesalahan manusia. Ada beberapa jenis backup, antara lain full backup (menyalin seluruh data), incremental backup (menyalin data yang berubah sejak backup terakhir), dan differential backup (menyalin data yang berubah sejak full backup terakhir). Media yang biasa digunakan untuk backup meliputi hard disk eksternal dan layanan cloud storage seperti Google Drive atau OneDrive.</p>
+
+<p><strong>siber (Cyber Ethics) </strong></p>
+   <p>prinsip moral dan aturan perilaku yang harus diikuti saat menggunakan teknologi digital dan internet. Prinsip penting dalam etika siber mencakup tidak menyebarkan hoaks atau informasi palsu, tidak meretas atau mengambil data orang lain tanpa izin, menghargai privasi orang lain, dan menggunakan media sosial dengan bijak. Contoh perilaku etis termasuk mengutip sumber saat menyalin konten online, menghindari spam atau penipuan online, serta menghormati hak cipta dan lisensi digital.</p>
+    <!-- Tabel Etika & Keamanan Digital -->
+  <div style="
+    display: flex;
+    justify-content: center; /* Tengah horizontal */
+    margin-top: 30px;        /* Jarak dari list */
+  ">
+    <table style="
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 80%;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      background-color: white;
+    ">
+      <tr>
+        <th style="background: linear-gradient(90deg, #4CAF50, #45A049); color: white; padding: 12px;">Topik</th>
+        <th style="background: linear-gradient(90deg, #4CAF50, #45A049); color: white; padding: 12px;">Penjelasan Singkat</th>
+        <th style="background: linear-gradient(90deg, #4CAF50, #45A049); color: white; padding: 12px;">Contoh Tindakan / Alat</th>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Keamanan Data</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Melindungi data dari akses, perubahan, atau penghapusan tidak sah</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Password kuat, firewall, antivirus</td>
+      </tr>
+      <tr style="background-color: #f9f9f9;">
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Enkripsi Data</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Mengubah data menjadi bentuk aman & tidak terbaca</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">HTTPS, enkripsi chat</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Backup Data</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Menyalin data penting agar tidak hilang</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Cloud storage, hard disk eksternal</td>
+      </tr>
+      <tr style="background-color: #f9f9f9;">
+        <td style="padding: 12px;">Etika Siber</td>
+        <td style="padding: 12px;">Prinsip moral saat menggunakan internet</td>
+        <td style="padding: 12px;">Tidak menyebar hoaks, menghargai privasi, menghormati hak cipta</td>
+      </tr>
+    </table>
+  </div>
+  </div>
+
+  <!-- QUIZ INTRO -->
+  <div class="page cover">
+    <h2>📝 Quiz</h2>
+    <img src="https://quizizz.com/media/resource/gs/quizizz-media/quizzes/ecddb5de-3ec1-48d3-a42f-14c9af23d4e4" width="400">
+    <p>kerjakan latihan soal dengan teliti</p>
+    <p>baca soal dengan seksama</p>
+    <h3>selamat mengerjakan</h3>
+
+  </div>
+
+  <!-- GENERATED QUIZ -->
+<!-- (quiz logic and pages continue) -->
+<!-- truncated due to space -->
+  <!-- GENERATED QUIZ -->
+<div class="quiz-box">
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="question" id="question"></div>
+  <div id="options"></div>
+  <div id="explanation"></div>
+
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<div class="page">
+<div id="flipbook">
+  <h3 style="text-align:center;">Quiz Jaringan Komputer</h3>
+  
+  <div id="quiz-container">
+    <!-- Soal akan dimasukkan di sini -->
+  </div>
+</div>
+
+<script>
+const quizData = [
+{
+q:"1. Di sebuah sekolah, beberapa komputer dihubungkan agar dapat saling berbagi file dan printer. Berdasarkan kondisi tersebut, apa yang dimaksud dengan jaringan komputer?",
+choices:[
+"Sekumpulan komputer yang tidak saling terhubung",
+"Perangkat komputer yang saling terhubung untuk berbagi data",
+"Sistem operasi yang digunakan komputer",
+"Program aplikasi pada komputer"
+],
+answer:"Perangkat komputer yang saling terhubung untuk berbagi data"
+},
+{
+q:"2. Seorang siswa mengirim tugas kepada temannya melalui jaringan sekolah tanpa harus menggunakan flashdisk. Hal ini menunjukkan manfaat utama jaringan komputer yaitu...",
+choices:[
+"Mengurangi koneksi antar perangkat",
+"Menghapus data secara otomatis",
+"Memudahkan komunikasi dan pertukaran data",
+"Menambah biaya operasional"
+],
+answer:"Memudahkan komunikasi dan pertukaran data"
+},
+{
+q:"3. Saat mengakses website dari seluruh dunia, kita menggunakan internet. Internet dapat dikategorikan sebagai...",
+choices:[
+"Jaringan kecil dalam satu ruangan",
+"Jaringan global yang menghubungkan banyak jaringan",
+"Perangkat keras komputer",
+"Salah satu jenis topologi jaringan"
+],
+answer:"Jaringan global yang menghubungkan banyak jaringan"
+},
+{
+q:"4. Sebuah jaringan menggunakan satu kabel utama sebagai jalur komunikasi semua perangkat. Topologi jaringan tersebut adalah...",
+choices:["Star","Ring","Bus","Mesh"],
+answer:"Bus"
+},
+{
+q:"5. Dalam suatu jaringan, semua komputer terhubung ke satu perangkat pusat (misalnya switch). Topologi yang digunakan adalah...",
+choices:["Mesh","Bus","Star","Hybrid"],
+answer:"Star"
+},
+{
+q:"6. Sebuah perusahaan membutuhkan jaringan dengan tingkat keandalan tinggi, di mana setiap perangkat terhubung langsung ke perangkat lainnya. Topologi yang paling sesuai adalah...",
+choices:["Bus","Ring","Star","Mesh"],
+answer:"Mesh"
+},
+{
+q:"7. Model jaringan yang digunakan sebagai dasar komunikasi pada internet saat ini adalah...",
+choices:["OSI","TCP/IP","LAN","WAN"],
+answer:"TCP/IP"
+},
+{
+q:"8. Model referensi OSI digunakan untuk memahami komunikasi jaringan. Model ini terdiri dari berapa lapisan (layer)?",
+choices:["5","6","7","8"],
+answer:"7"
+},
+{
+q:"9. Dalam proses pengiriman data di internet, data dipecah menjadi bagian-bagian kecil sebelum dikirim. Konsep ini disebut...",
+choices:["Broadcast","Packet Switching","Hub","Router"],
+answer:"Packet Switching"
+},
+{
+q:"10. Perangkat jaringan yang berfungsi untuk menghubungkan dua jaringan yang berbeda dan mengatur jalur pengiriman data adalah...",
+choices:["Printer","Router","Scanner","Keyboard"],
+answer:"Router"
+},
+{
+q:"11. Komputer hanya memahami dua kondisi yaitu 0 dan 1. Sistem bilangan yang digunakan komputer disebut...",
+choices:["Desimal","Heksadesimal","Biner","ASCII"],
+answer:"Biner"
+},
+{
+q:"12. Jika bilangan desimal 10 dikonversikan ke dalam bentuk biner, maka hasil yang benar adalah...",
+choices:["1001","1010","0110","1100"],
+answer:"1010"
+},
+{
+q:"13. Sebuah sistem komputer menggunakan satu memori untuk menyimpan data dan instruksi secara bersamaan. Arsitektur ini dikenal sebagai...",
+choices:["von Neumann","Harvard","Intel","ARM"],
+answer:"von Neumann"
+},
+{
+q:"14. CPU sebagai pusat pengolahan data memiliki dua komponen utama yang berfungsi untuk mengontrol dan melakukan perhitungan. Komponen tersebut adalah...",
+choices:["RAM","CU dan ALU","ROM","GPU"],
+answer:"CU dan ALU"
+},
+{
+q:"15. Dalam pemrograman, instruksi dijalankan satu per satu secara berurutan dari atas ke bawah. Struktur dasar algoritma ini disebut...",
+choices:["Looping","Sequence","Selection","Array"],
+answer:"Sequence"
+},
+{
+q:"16. Jika suatu program ingin menjalankan perintah yang sama berulang kali selama kondisi tertentu terpenuhi, maka digunakan struktur...",
+choices:["If","Looping","Else","Switch"],
+answer:"Looping"
+},
+{
+q:"17. Dalam Python, terdapat tipe data yang nilainya tidak dapat diubah setelah dibuat. Tipe data tersebut adalah...",
+choices:["List","Set","Tuple","Dictionary"],
+answer:"Tuple"
+},
+{
+q:"18. Struktur data yang menyimpan pasangan kunci (key) dan nilai (value) disebut...",
+choices:["List","Set","Tuple","Dictionary"],
+answer:"Dictionary"
+},
+{
+q:"19. Saat menggunakan internet, seseorang harus menjaga data pribadi agar tidak disalahgunakan. Hal ini berkaitan dengan...",
+choices:["Kecepatan internet","Keamanan dan privasi","Server","Perangkat keras"],
+answer:"Keamanan dan privasi"
+},
+{
+q:"20. Seorang siswa menyimpan salinan tugasnya di cloud dan flashdisk untuk menghindari kehilangan data. Tindakan ini disebut...",
+choices:["Mempercepat proses","Mencegah kehilangan data","Menambah RAM","Mengurangi biaya"],
+answer:"Mencegah kehilangan data"
+}
+];
+let currentQuestion = 0;
+
+function showQuestion(index) {
+  const container = document.getElementById("quiz-container");
+  const question = quizData[index];
+  
+  let html = `<table>
+    <tr><th colspan="2">${question.q}</th></tr>`;
+  
+  question.choices.forEach((choice, i) => {
+    html += `<tr>
+      <td><input type="radio" name="choice" value="${choice}" id="choice${i}"></td>
+      <td><label for="choice${i}">${choice}</label></td>
+    </tr>`;
+  });
+  
+  html += `</table>
+  <button onclick="checkAnswer()">Submit Jawaban</button>`;
+  
+  container.innerHTML = html;
+}
+
+function checkAnswer() {
+  const selected = document.querySelector('input[name="choice"]:checked');
+  if (!selected) {
+    alert("Pilih jawaban dulu!");
+    return;
+  }
+
+  const answer = selected.value;
+  const correct = quizData[currentQuestion].answer;
+
+  if (answer === correct) {
+    alert("Jawaban benar!");
+  } else {
+    alert(`Jawaban salah! Jawaban yang benar adalah: ${correct}`);
+  }
+
+  currentQuestion++;
+  if (currentQuestion < quizData.length) {
+    showQuestion(currentQuestion);
+  } else {
+   document.getElementById("quiz-container").innerHTML = "<h3>Quiz selesai! 🎉</h3>";
+  }
+}
+// Tampilkan soal pertama
+showQuestion(currentQuestion);
+</script>
+</div>
+</div>
+
+<div class="page">
+  
+  <h2>📚 Daftar Pustaka</h2>
+
+  <p>Berikut adalah beberapa sumber referensi yang digunakan dalam penyusunan materi pada flipbook ini:</p>
+<ul style="text-align:left; margin-left:30px;">
+    <li>
+      Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia. 
+      2021. <i>Informatika untuk SMA/MA Kelas XI</i>. 
+      Jakarta: Pusat Kurikulum dan Perbukuan.
+    </li>
+
+    <li>
+      Tanenbaum, Andrew S., dan David J. Wetherall. 
+      2011. <i>Computer Networks</i> (5th Edition). 
+      Boston: Pearson Education.
+    </li>
+
+    <li>
+      Stallings, William. 
+      2014. <i>Data and Computer Communications</i>. 
+      New Jersey: Pearson.
+    </li>
+
+    <li>
+      Forouzan, Behrouz A. 
+      2013. <i>Data Communications and Networking</i> (5th Edition). 
+      New York: McGraw-Hill.
+    </li>
+
+    <li>
+      Silberschatz, Abraham., Peter B. Galvin., dan Greg Gagne. 
+      2018. <i>Operating System Concepts</i>. 
+      Hoboken: Wiley.
+    </li>
+
+    <li>
+      Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, dan Clifford Stein. 
+      2009. <i>Introduction to Algorithms</i>. 
+      Cambridge: MIT Press.
+    </li>
+
+  </ul>
+
+  <h3>🌐 Referensi Website</h3>
+
+  <ul style="text-align:left; margin-left:30px;">
+
+    <li>
+      Cisco Networking Academy. 
+      2023. <i>Introduction to Networking</i>. 
+      Diakses dari: https://www.netacad.com
+    </li>
+
+    <li>
+      Cloudflare Learning Center. 
+      2023. <i>How the Internet Works</i>. 
+      Diakses dari: https://www.cloudflare.com/learning
+    </li>
+
+    <li>
+      GeeksforGeeks. 
+      2024. <i>Computer Network Basics</i>. 
+      Diakses dari: https://www.geeksforgeeks.org
+    </li>
+
+    <li>
+      W3Schools. 
+      2024. <i>Computer Science and Programming Tutorials</i>. 
+      Diakses dari: https://www.w3schools.com
+    </li>
+
+  </ul>
+
+  <h3>🖼️ Sumber Gambar</h3>
+
+  <ul style="text-align:left; margin-left:30px; line-height:1.8;">
+    <li>Network Encyclopedia – Ilustrasi Model OSI</li>
+    <li>CloudNS – Diagram TCP/IP</li>
+    <li>InterviewBit – Perbandingan Model Jaringan</li>
+    <li>Futurecdn – Gambar CPU</li>
+    <li>Classnotes.ng – Perangkat penyimpanan komputer</li>
+    <li>DiengCyber – Contoh software komputer</li>
+    <li>Lasernet – Arsitektur komputer</li>
+  </ul>
+
+</div>
+
+<div class="page cover">
+  <h1>📘 Tentang Buku Ini</h1>
+
+  <p>
+  Buku digital ini dirancang sebagai media pembelajaran interaktif 
+  untuk siswa SMA kelas XI pada mata pelajaran Informatika, 
+  khususnya pada materi jaringan komputer dan konsep dasar teknologi digital.
+  </p>
+
+  <p>
+  Materi yang disajikan meliputi pengantar jaringan komputer, 
+  topologi jaringan, model OSI dan TCP/IP, transmisi data, 
+  representasi data dan informasi, sistem komputer, 
+  logika pemrograman, struktur data, hingga etika dan keamanan digital.
+  </p>
+
+  <p>
+  Setiap materi disusun secara sederhana, dilengkapi gambar, 
+  tabel, serta latihan soal agar memudahkan siswa memahami konsep 
+  informatika secara bertahap dan menyenangkan.
+  </p>
+
+  <p>
+  Dengan adanya flipbook ini diharapkan siswa dapat belajar 
+  secara mandiri, memahami dasar-dasar teknologi informasi, 
+  serta meningkatkan literasi digital di era modern.
+  </p>
+
+  <br>
+
+  <p><strong>📍 SMA Negeri 4 Samarinda</strong></p>
+  <p>Media Pembelajaran Informatika</p>
+</div>
+
+</div> <!-- end flipbook-container -->
+
+<script>
+let pages = document.querySelectorAll(".page");
+let currentPage = 0;
+let score = 0;
+
+function showPage(i){
+  pages.forEach(p=>p.classList.remove("active"));
+  pages[i].classList.add("active");
+  document.getElementById("pageIndicator").innerText = (i+1) + " / " + pages.length;
+}
+function nextPage(){
+  if (currentPage < pages.length - 1) {
+    currentPage++;
+    showPage(currentPage);
+  }
+}
+function prevPage(){
+  if (currentPage > 0){
+    currentPage--;
+    showPage(currentPage);
+  }
+}
+
+function goToPage(pageNumber){
+  if(pageNumber >= 1 && pageNumber <= pages.length){
+    currentPage = pageNumber - 1;
+    showPage(currentPage);
+  }
+}
+function submitAnswer(i){
+  const pick = document.querySelector(`input[name="q${i}"]:checked`);
+  if (!pick) {
+    alert("Pilih jawaban dulu!");
+    return;
+  }
+
+  const explanationEl = document.getElementById(`explain${i}`);
+
+  if (pick.value === questions[i].answer){
+    score += 5; 
+    explanationEl.innerHTML = `
+      ✔️ <b>Benar!</b> +5 poin <br>
+      📘 <b>Alasan:</b> ${questions[i].explanation}
+    `;
+  } else {
+    explanationEl.innerHTML = `
+      ❌ <b>Salah!</b><br>
+      ✅ <b>Jawaban yang benar:</b> ${questions[i].answer}<br>
+      📘 <b>Alasan:</b> ${questions[i].explanation}
+    `;
+  }
+
+  explanationEl.style.display = "block";
+}
+function showFinalScore(){
+  document.getElementById("finalScore").innerHTML = "Skor Akhir: " + score + " / 100";
+}
+showPage(currentPage);
+pages[pages.length - 1].addEventListener("click", showFinalScore);
+</script>
+<script>
+function getDomain(url){
+  try{
+    return new URL(url).hostname.replace("www.","");
+  }catch{
+    return null;
+  }
+}
+
+function generateDaftarPustaka(){
+
+  const gambarSet = new Set();
+  const artikelSet = new Set();
+
+  document.querySelectorAll("img").forEach(img=>{
+    const domain = getDomain(img.src);
+    if(domain) gambarSet.add(domain);
+  });
+
+  document.querySelectorAll("a").forEach(link=>{
+    const domain = getDomain(link.href);
+    if(domain) artikelSet.add(domain);
+  });
+
+  const listGambar = document.getElementById("sumberGambar");
+  const listArtikel = document.getElementById("sumberArtikel");
+
+  if(!listGambar || !listArtikel) return;
+
+  gambarSet.forEach(domain=>{
+    const li = document.createElement("li");
+    li.textContent = domain;
+    listGambar.appendChild(li);
+  });
+
+  artikelSet.forEach(domain=>{
+    const li = document.createElement("li");
+    li.textContent = domain;
+    listArtikel.appendChild(li);
+  });
+
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+  generateDaftarPustaka();
+});
+</script>
+</script>
+
+<script>
+function simpanNote() {
+  const input = document.getElementById("noteInput");
+  const list = document.getElementById("daftarNote");
+
+  if (input.value.trim() !== "") {
+    const li = document.createElement("li");
+    li.textContent = input.value;
+    list.appendChild(li);
+
+    input.value = "";
+  }
+}
+</script>
+
+</body>
+</html>
